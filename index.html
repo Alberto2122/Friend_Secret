@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Amigo Secreto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <div class="logo">
+        <span class="logo-icone" aria-hidden="true">🎁</span>
+        <div>
+          <h1>Amigo Secreto</h1>
+          <p>Troque presentes com quem você gosta</p>
+        </div>
+      </div>
+      <div class="topo-usuario" id="topo-usuario" hidden>
+        <span class="topo-grupo" id="topo-grupo"></span>
+        <span class="topo-nome" id="topo-nome"></span>
+        <button id="btn-sair" class="btn btn-pequeno btn-claro" type="button">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- LOGIN -->
+    <section id="tela-login" class="tela tela-ativa">
+      <div class="cartao cartao-login">
+        <div class="login-icone" aria-hidden="true">🎄</div>
+        <h2>Bem-vindo(a) ao Amigo Secreto!</h2>
+        <p class="subtitulo">Digite seu nome e o nome do grupo para entrar na brincadeira.</p>
+        <form id="form-login">
+          <label for="login-nome">Seu nome</label>
+          <input id="login-nome" type="text" placeholder="Ex.: Alberto" required maxlength="30" autocomplete="name">
+          <label for="login-grupo">Nome do grupo</label>
+          <input id="login-grupo" type="text" placeholder="Ex.: Família, Amigos do trabalho..." required maxlength="40">
+          <p class="erro" id="login-erro" hidden></p>
+          <button type="submit" class="btn btn-primario btn-grande">Entrar no grupo →</button>
+        </form>
+        <p class="dica">Não precisa de senha — é só para identificar você no grupo.</p>
+      </div>
+    </section>
+
+    <!-- APP -->
+    <div id="app" hidden>
+      <nav class="abas" aria-label="Seções do aplicativo">
+        <button class="aba aba-ativa" data-tela="tela-participantes" type="button">👥 Participantes</button>
+        <button class="aba" data-tela="tela-sorteio" type="button">🎲 Sorteio</button>
+        <button class="aba" data-tela="tela-chat" type="button">💬 Bate-papo</button>
+        <button class="aba" data-tela="tela-meu-amigo" type="button">🎁 Meu amigo</button>
+      </nav>
+
+      <!-- PARTICIPANTES -->
+      <section id="tela-participantes" class="tela tela-ativa">
+        <div class="cartao">
+          <h2>Quem vai participar?</h2>
+          <p class="subtitulo">Adicione pelo menos 3 pessoas para fazer o sorteio.</p>
+          <form id="form-participante" class="linha-form">
+            <input id="input-participante" type="text" placeholder="Nome do participante" maxlength="30" aria-label="Nome do participante">
+            <button type="submit" class="btn btn-primario">Adicionar</button>
+          </form>
+          <p class="erro" id="erro-participante" hidden></p>
+          <ul id="lista-participantes" class="lista-participantes"></ul>
+          <p class="vazio" id="lista-vazia">Nenhum participante ainda. Adicione o primeiro!</p>
+          <p class="contador"><span id="total-participantes">0</span> participantes · mínimo de 3 para sortear</p>
+          <button id="btn-ir-sorteio" class="btn btn-primario btn-grande" type="button" disabled>Sortear os amigos secretos →</button>
+        </div>
+      </section>
+
+      <!-- SORTEIO -->
+      <section id="tela-sorteio" class="tela">
+        <div class="cartao">
+          <h2>Sorteio do amigo secreto</h2>
+          <p class="subtitulo">Cada pessoa tira um amigo secreto — ninguém tira a si mesmo.</p>
+          <div id="sorteio-antes">
+            <div class="sorteio-icone" aria-hidden="true">🎲</div>
+            <p id="sorteio-resumo"></p>
+            <button id="btn-sortear" class="btn btn-primario btn-grande" type="button">Sortear agora!</button>
+          </div>
+          <div id="sorteio-animacao" hidden>
+            <div class="dados" aria-hidden="true">🎲</div>
+            <p>Sorteando...</p>
+          </div>
+          <div id="sorteio-depois" hidden>
+            <p class="sucesso">✅ Sorteio realizado! Toque no seu nome para revelar quem você tirou.</p>
+            <ul id="lista-revelar" class="lista-revelar"></ul>
+            <div id="cartao-revelado" class="cartao-revelado" hidden>
+              <p class="revelado-rotulo" id="revelado-para"></p>
+              <p class="revelado-titulo">Você tirou:</p>
+              <p class="revelado-nome" id="revelado-nome"></p>
+              <p class="revelado-dicas">Ideias de presente: um livro, um chocolate artesanal, uma caneca personalizada ou algo feito à mão. 🎁</p>
+              <button id="btn-esconder" class="btn btn-secundario" type="button">Esconder</button>
+            </div>
+            <button id="btn-sortear-novamente" class="btn btn-secundario" type="button">Sortear novamente</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CHAT -->
+      <section id="tela-chat" class="tela">
+        <div class="cartao cartao-chat">
+          <h2>Bate-papo do grupo</h2>
+          <p class="subtitulo">Converse com o grupo — sem revelar quem você tirou! 🤫</p>
+          <p class="aviso-demo">Demonstração local: as mensagens ficam salvas neste navegador e as respostas são simuladas.</p>
+          <div class="chat-layout">
+            <aside class="chat-online">
+              <h3>Online agora</h3>
+              <ul id="lista-online"></ul>
+            </aside>
+            <div class="chat-principal">
+              <div id="chat-mensagens" class="chat-mensagens" aria-live="polite"></div>
+              <p id="chat-digitando" class="chat-digitando" hidden></p>
+              <form id="form-chat" class="chat-form">
+                <button type="button" id="btn-emoji" class="btn-emoji" aria-label="Abrir painel de emojis">😊</button>
+                <div id="painel-emoji" class="painel-emoji" hidden></div>
+                <input id="input-chat" type="text" placeholder="Escreva uma mensagem..." maxlength="300" autocomplete="off">
+                <button type="submit" class="btn btn-primario">Enviar</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEU AMIGO -->
+      <section id="tela-meu-amigo" class="tela">
+        <div class="cartao">
+          <h2>Meu amigo secreto</h2>
+          <div id="meu-amigo-vazio">
+            <p class="subtitulo">Você ainda não fez o sorteio. Vá até a tela de sorteio para descobrir quem você tirou!</p>
+            <button id="btn-ir-sorteio-2" class="btn btn-primario" type="button">Ir para o sorteio →</button>
+          </div>
+          <div id="meu-amigo-cartao" hidden>
+            <div class="amigo-cartao">
+              <div class="avatar avatar-grande" id="amigo-avatar"></div>
+              <p class="amigo-rotulo">Seu amigo secreto é</p>
+              <p class="amigo-nome" id="amigo-nome"></p>
+              <p class="amigo-dica">Guarde o segredo até a revelação! 🤫</p>
+            </div>
+            <label for="ideias-presente">Ideias de presente para <span id="ideias-para"></span></label>
+            <textarea id="ideias-presente" rows="4" placeholder="Ex.: gosta de café, livros de suspense, cor azul..."></textarea>
+            <button id="btn-salvar-ideias" class="btn btn-primario" type="button">Salvar ideias</button>
+            <p class="salvo" id="ideias-salvo" hidden>Ideias salvas! ✅</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>Projeto de estudo — Desenvolvido por Alberto Silva Magalhães.</footer>
+  <script src="JS/script.js"></script>
+</body>
+</html>
