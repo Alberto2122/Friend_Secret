@@ -67,6 +67,8 @@
 
   /* ---------- Navegação ---------- */
   function mostrarTela(id) {
+    var painelEmoji = $("painel-emoji");
+    if (painelEmoji) painelEmoji.hidden = true;
     document.querySelectorAll("#app .tela").forEach(function (s) { s.classList.remove("tela-ativa"); });
     $(id).classList.add("tela-ativa");
     document.querySelectorAll(".aba").forEach(function (a) {
@@ -338,6 +340,7 @@
     if (!texto) return;
     estado.mensagens.push({ nome: estado.nome, texto: texto, hora: horaAgora() });
     $("input-chat").value = "";
+    $("painel-emoji").hidden = true;
     salvar();
     renderMensagens();
     simularResposta();
@@ -361,9 +364,13 @@
   $("btn-emoji").addEventListener("click", function (e) {
     e.stopPropagation();
     painel.hidden = !painel.hidden;
+    $("btn-emoji").setAttribute("aria-expanded", String(!painel.hidden));
   });
   document.addEventListener("click", function (e) {
     if (!painel.hidden && !painel.contains(e.target)) painel.hidden = true;
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") painel.hidden = true;
   });
 
   /* ---------- Meu amigo secreto ---------- */
